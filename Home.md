@@ -32,6 +32,7 @@ x[1:]
 // maps
 var x map
 x["a"] = 11
+```
 
 ### Classes
 
