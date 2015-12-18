@@ -113,3 +113,39 @@ p = Person(100)
 // define a Person with both
 p = Person("Jake", 100)
 ```
+
+#### Faces of instances
+
+Now, `face`s apply to instances of objects as well, so calling
+
+    p = Person("Jake")
+    p("Blake")
+
+causes the same behavior that the `Person` `p` is now known as `"Blake"`.
+
+#### Faces as producers or consumers
+
+```
+class Person {
+  first, last string
+
+  // constructor
+  face (string, string) as (first, last)
+  
+  // a view of Person as a full name
+  face FullName (string) {
+    yield first + ' ' + last
+  }
+}
+```
+
+In this case, we define a `face` on `Person` called `FullName`, which represents a view on the `Person` as his full name and has the data prototype `(string)`. In other words, a `Person` object is now a full name string when regarded through the lens of a `string`.
+
+    p = Person("Jake", "B")
+    print(p)
+
+would then print
+
+    # => "Jake B"
+
+since the `print` class looks for the best `(string)`-prototyped `face` that is available on `p`.
