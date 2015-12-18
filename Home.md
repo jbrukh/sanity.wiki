@@ -149,3 +149,39 @@ would then print
     # => "Jake B"
 
 since the `print` class looks for the best `(string)`-prototyped `face` that is available on `p`.
+
+Also, notice that there are no `return` statements in Sanity, only `yield`s, which work similarly to the `yield` keyword in Python. The fact that his `face` performs a `yield` means that, as is, it can only be used as a consumer, but not a producer, interface. In other words, the statement
+
+    p = Person("haha")
+
+would produce an error, since even though we have a `face` that is defined for data of prototype `(string)`, this `face` cannot consume this data but only produce it. In order for the above to work, we would have to add a `face` to consume such data, perhaps something like:
+
+    face LastName (string) as last
+
+Note that doing this would also break a `print(p)` statement, since `print` now doesn't know whether to use the `LastName` or `FullName` face for output (and this would cause a compile-time error). You could rectify this by taking a position on what the `(string)`-type view of `Person` should be for `print`:
+
+    print(p.LastName)
+    print(p.FullName)
+
+# Static fields
+
+```
+class TextCleaner {
+
+  // static class variables
+  static {
+    regex = Regex('\s+')
+  }
+
+  // instance variables
+  data string
+
+  // anonymous (string) face
+  face (string) as data
+
+  // a view of the data as Cleaned data
+  face Cleaned (string) {
+    yield regex.Processed(data)
+  }
+}
+```
