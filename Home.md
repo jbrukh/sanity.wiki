@@ -165,7 +165,7 @@ Note that doing this would also break a `print(p)` statement, since `print` now 
 
 # Static fields
 
-```
+```golang
 class TextCleaner {
 
   // static class variables
