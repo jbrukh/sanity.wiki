@@ -14,29 +14,30 @@ Primitives, for the sake of argument, are `int`s, `float`s, `string`s, and `bool
 
 Variable declarations and assignments happen naturally:
 
-    // declare some variables, they are set to default values: 0, 0, 0, 0, ""
-    number int
-    a, b, c int
-    s string
+```javascript
+// declare some variables, they are set to default values: 0, 0, 0, 0, ""
+number int
+a, b, c int
+s string
    
-    // assignment
-    number = 10
-    var number = 10
-    var number string = 10
+// assignment
+number = 10
+var number = 10
+var number string = 10
 
-    // slices
-    x = [1, 2, 3]
-    x[1:]
+// slices
+x = [1, 2, 3]
+x[1:]
 
-    // maps
-    var x map
-    x["a"] = 11
+// maps
+var x map
+x["a"] = 11
 
 ### Classes
 
 A class consists of a number of fields, which are private by default. Classes allow the user to group data into logical structures, just like in traditional object orientation.
 
-```go
+```javascript
 class Person {
   name string
   age string
@@ -51,7 +52,7 @@ In Sanity, like in Java, everything is an object and has the reserved type `obje
 
 There are no methods or functions in Sanity. Instead, all operations on data happen inside of "views" on that data called `face`s. To understand `face`s, ask yourself, "How can I understand a Person through the interface of a string?" In other words, a Person object might be consuming or producing (being "viewed as") a `string`, and a `face` allows you to define this behavior:
 
-```go
+```javascript
 class Person {
   name string
   age int
@@ -61,7 +62,7 @@ class Person {
 
 Here, the line `face (string) as name` is syntactic sugar for
 
-```go
+```javascript
 face (s string) {
   name = s 
 }
@@ -69,19 +70,23 @@ face (s string) {
 
 which is essentially a constructor or attribute setter for the `name` field. This `face` has no identifier (see below), and so it will be the default way that `Person` objects consume strings. In other words, it allows one to write:
 
-```go
+```javascript
 p = Person("Jake")
 ```
 
 which instantiates a `Person` object, and sets its `name` field to `"Jake"`. This construction is actually quite subtle because despite looking familiar, it does not work the way that you would expect. Here, we have the construction `A(B)` where `B` is an object of type `string`, and `A` is an object of type `class`. `A` is the consumer, so when `B` is sent to it, the object `A` looks to infer the best `face` defined on `Person` to handle a flow of data of prototype `(string)`. The `face` that it finds is of course
 
-    face (string) as name
+```javascript
+face (string) as name
+```
 
 and because `A` is the consumer, the data (`"Jake"`) flows into this interface and is assigned to the variable `name`.
 
 On the other hand, let's suppose we wanted to print `p`, above. We would write:
 
-    print(p)
+```javascript
+print(p)
+````
 
 In this case, `print` is a class which defines a `face` which prints `string`s, and because `p` is a producer in this case, Sanity looks for the best face that produces data of prototype `(string)`. Of course, it finds `face (string) as name` which means it produces the value of `name` to the print function.
 
@@ -89,7 +94,7 @@ In other words, the `face` we have defined is in some sense a constructor; but i
 
 We can define other "constructor-like" faces:
 
-```go
+```javascript
 class Person {
 
   // instance variables
@@ -120,14 +125,16 @@ p = Person("Jake", 100)
 
 Now, `face`s apply to instances of objects as well, so calling
 
-    p = Person("Jake")
-    p("Blake")
+```javascript
+p = Person("Jake")
+p("Blake")
+```
 
 causes the same behavior that the `Person` `p` is now known as `"Blake"`.
 
 #### Faces as producers or consumers
 
-```go
+```javascript
 class Person {
 
   first, last string
@@ -144,27 +151,37 @@ class Person {
 
 In this case, we define a `face` on `Person` called `FullName`, which represents a view on the `Person` as his full name and has the data prototype `(string)`. In other words, a `Person` object is now a full name string when regarded through the lens of a `string`.
 
-    p = Person("Jake", "B")
-    print(p)
+```javascript
+p = Person("Jake", "B")
+print(p)
+```
 
 would then print
 
-    # => "Jake B"
+```javascript
+// => "Jake B"
+```
 
 since the `print` class looks for the best `(string)`-prototyped `face` that is available on `p`.
 
 Also, notice that there are no `return` statements in Sanity, only `yield`s, which work similarly to the `yield` keyword in Python. The fact that his `face` performs a `yield` means that, as is, it can only be used as a consumer, but not a producer, interface. In other words, the statement
 
-    p = Person("haha")
+```javascript
+p = Person("haha")
+```
 
 would produce an error, since even though we have a `face` that is defined for data of prototype `(string)`, this `face` cannot consume this data but only produce it. In order for the above to work, we would have to add a `face` to consume such data, perhaps something like:
 
-    face LastName (string) as last
+```javascript
+face LastName (string) as last
+```
 
 Note that doing this would also break a `print(p)` statement, since `print` now doesn't know whether to use the `LastName` or `FullName` face for output (and this would cause a compile-time error). You could rectify this by taking a position on what the `(string)`-type view of `Person` should be for `print`:
 
-    print(p.LastName)
-    print(p.FullName)
+```javascript
+print(p.LastName)
+print(p.FullName)
+```
 
 # Static fields
 
