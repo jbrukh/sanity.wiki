@@ -36,7 +36,7 @@ x["a"] = 11
 
 ### Classes
 
-A class consists of a number of fields, which are private by default. Classes allow the user to group data into logical structures, just like in traditional object orientation.
+A class consists of a number of fields, which are private and not accessible outside of the class. Classes allow the user to group data into logical structures, just like in traditional object orientation.
 
 ```javascript
 class Person {
