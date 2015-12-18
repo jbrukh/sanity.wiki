@@ -36,7 +36,7 @@ Variable declarations and assignments happen naturally:
 
 A class consists of a number of fields, which are private by default. Classes allow the user to group data into logical structures, just like in traditional object orientation.
 
-```
+```go
 class Person {
   name string
   age string
@@ -51,7 +51,7 @@ In Sanity, like in Java, everything is an object and has the reserved type `obje
 
 There are no methods or functions in Sanity. Instead, all operations on data happen inside of "views" on that data called `face`s. To understand `face`s, ask yourself, "How can I understand a Person through the interface of a string?" In other words, a Person object might be consuming or producing (being "viewed as") a `string`, and a `face` allows you to define this behavior:
 
-```
+```go
 class Person {
   name string
   age int
@@ -61,7 +61,7 @@ class Person {
 
 Here, the line `face (string) as name` is syntactic sugar for
 
-```
+```go
 face (s string) {
   name = s 
 }
@@ -69,7 +69,7 @@ face (s string) {
 
 which is essentially a constructor or attribute setter for the `name` field. This `face` has no identifier (see below), and so it will be the default way that `Person` objects consume strings. In other words, it allows one to write:
 
-```
+```go
 p = Person("Jake")
 ```
 
@@ -89,8 +89,10 @@ In other words, the `face` we have defined is in some sense a constructor; but i
 
 We can define other "constructor-like" faces:
 
-```
+```go
 class Person {
+
+  // instance variables
   name string
   age int
 
@@ -125,8 +127,9 @@ causes the same behavior that the `Person` `p` is now known as `"Blake"`.
 
 #### Faces as producers or consumers
 
-```
+```go
 class Person {
+
   first, last string
 
   // constructor
