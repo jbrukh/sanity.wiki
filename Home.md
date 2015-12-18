@@ -181,7 +181,9 @@ class TextCleaner {
 
   // a view of the data as Cleaned data
   face Cleaned (string) {
-    yield regex.Processed(data)
+    // yield a view of the data with all
+    // whitespace replaced
+    yield regex.Replaced(data)
   }
 }
 ```
