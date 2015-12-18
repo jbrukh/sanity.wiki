@@ -73,4 +73,43 @@ which is essentially a constructor or attribute setter for the `name` field. Thi
 p = Person("Jake")
 ```
 
-which instantiates a `Person` object, and sets its `name` field to `"Jake"`.
+which instantiates a `Person` object, and sets its `name` field to `"Jake"`. This construction is actually quite subtle because despite looking familiar, it does not work the way that you would expect. Here, we have the construction `A(B)` where `B` is an object of type `string`, and `A` is an object of type `class`. `A` is the consumer, so when `B` is sent to it, the object `A` looks to infer the best `face` defined on `Person` to handle a flow of data of prototype `(string)`. The `face` that it finds is of course
+
+    face (string) as name
+
+and because `A` is the consumer, the data (`"Jake"`) flows into this interface and is assigned to the variable `name`.
+
+On the other hand, let's suppose we wanted to print `p`, above. We would write:
+
+    print(p)
+
+In this case, `print` is a class which defines a `face` which prints `string`s, and because `p` is a producer in this case, Sanity looks for the best face that produces data of prototype `(string)`. Of course, it finds `face (string) as name` which means it produces the value of `name` to the print function.
+
+In other words, the `face` we have defined is in some sense a constructor; but in another sense, it is a way of viewing a `Person` through the interface of a `(string)` *whether we're reading or writing it*.
+
+We can define other "constructor-like" faces:
+
+```
+class Person {
+  name string
+  age int
+
+  // a string face
+  face (string) as name
+  
+  // an int face
+  face (int) as age
+
+  // a string and int face
+  face (string, int) as (name, age)
+}
+
+// define a Person that only has a name, but no age
+p = Person("Jake")
+
+// define a Person that only has an age, but no name
+p = Person(100)
+
+// define a Person with both
+p = Person("Jake", 100)
+```
