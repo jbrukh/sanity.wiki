@@ -173,7 +173,7 @@ class TextCleaner {
 
   // static class variables
   static {
-    regex = Regex('\s+')
+    regex = Regex('\\s+')
   }
 
   // instance variables
