@@ -1,4 +1,4 @@
-The following are some musings on a hypothetical programming language titled Sanity. This is highly experimental and incomplete.
+The following are some musings on a hypothetical programming language titled Sanity. This document is highly experimental, unedited, and incomplete.
 
 ### Overview
 
