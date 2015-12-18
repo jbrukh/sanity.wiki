@@ -168,7 +168,7 @@ Note that doing this would also break a `print(p)` statement, since `print` now 
 
 # Static fields
 
-```go
+```javascript
 class TextCleaner {
 
   // static class variables
