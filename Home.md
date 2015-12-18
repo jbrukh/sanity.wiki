@@ -34,7 +34,7 @@ Variable declarations and assignments happen naturally:
 
 ### Classes
 
-A class consists of a number of fields, which are private by default.
+A class consists of a number of fields, which are private by default. Classes allow the user to group data into logical structures, just like in traditional object orientation.
 
 ```
 class Person {
@@ -44,3 +44,33 @@ class Person {
 
 var p = Person()
 ```
+
+In Sanity, like in Java, everything is an object and has the reserved type `object`.
+
+### Faces
+
+There are no methods or functions in Sanity. Instead, all operations on data happen inside of "views" on that data called `face`s. To understand `face`s, ask yourself, "How can I understand a Person through the interface of a string?" In other words, a Person object might be consuming or producing (being "viewed as") a `string`, and a `face` allows you to define this behavior:
+
+```
+class Person {
+  name string
+  age int
+  face (string) as name
+}
+```
+
+Here, the line `face (string) as name` is syntactic sugar for
+
+```
+face (s string) {
+  name = s 
+}
+```
+
+which is essentially a constructor or attribute setter for the `name` field. This `face` has no identifier (see below), and so it will be the default way that `Person` objects consume strings. In other words, it allows one to write:
+
+```
+p = Person("Jake")
+```
+
+which instantiates a `Person` object, and sets its `name` field to `"Jake"`.
