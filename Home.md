@@ -207,3 +207,29 @@ class TextCleaner {
   }
 }
 ```
+
+#### Abstract classes
+
+Abstract classes work in the expected way.
+
+```javascript
+abstract class Animal {
+  name string
+  face (string) as name
+ 
+  // create an abstract face
+  abstract face Message (string) 
+}
+
+class Lion as Animal {
+  face Message (string) {
+    yield "roar"
+  }
+}
+
+class Cat as Animal {
+  face Message (string) {
+    yield "meow"
+  }
+}
+```
